@@ -64,6 +64,10 @@
           'gpecamargo19@gmail.com': { id: 'lupita', name: 'Lupita', role: 'Asistente operativa', canViewAll: false, canViewBookings: true, canManageBookings: false, canViewBookingFinancials: false, canViewExpenses: true }
         };
 
+        const TEAM_PROFILES_BY_UID = Object.freeze({
+          'IZF2UPQeRJdHnnamAwuQAGzOjc02': { id: 'jarvis', name: 'Jarvis', role: 'Asistente operativo', canViewAll: false, canViewBookings: true, canManageBookings: false, canViewBookingFinancials: false, canViewExpenses: true }
+        });
+
         function CasaCopalAdmin() {
           const [user, setUser] = useState(null);
           const [activeProfile, setActiveProfile] = useState(null);
@@ -91,7 +95,7 @@
             const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
               setUser(currentUser);
               if (currentUser && currentUser.email) {
-                const profile = TEAM_PROFILES[currentUser.email] || { id: 'guest', name: 'Usuario Limitado', role: 'Invitado', canViewAll: false, canViewBookings: false, canManageBookings: false, canViewBookingFinancials: false, canViewExpenses: true };
+                const profile = (Object.hasOwn(TEAM_PROFILES_BY_UID, currentUser.uid) ? TEAM_PROFILES_BY_UID[currentUser.uid] : TEAM_PROFILES[currentUser.email]) || { id: 'guest', name: 'Usuario Limitado', role: 'Invitado', canViewAll: false, canViewBookings: false, canManageBookings: false, canViewBookingFinancials: false, canViewExpenses: true };
                 setActiveProfile({ ...profile, email: currentUser.email });
                 if (profile.canViewAll) setActiveTab('dashboard');
                 else if (profile.canViewBookings) setActiveTab('bookings');
